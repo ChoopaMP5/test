@@ -19,18 +19,18 @@
 
 ## 2. Тестові збірки
 
-| Прошивка | Що робили | Результат | Лог |
-|---|---|---|---|
-| `lab5_mutex` | 5 разів `INVERT` | очікування шини до 1,1 с (у звичайній lab5 - 0,54 мс) | `lab5_mutex.log` |
-| `lab5_logger_block` | рука перед камерою кілька разів, `QSTAT` | запис у журнал 0,6-1,1 мс, втрат немає | `lab5_logger_block.log` |
-| `lab5_bus_delay5` | 1 хв, `BUSWAIT` | очікування шини 4,7-5,5 мс | `lab5_bus_delay5.log` |
-| `lab5_onestep` | B1, чекати 10 с | `ERR frame timeout`, потім `late_capture_done ignored` | `lab5_onestep.log` |
-| `lab5_ctrl_busy30` | 5 разів B1, `LATENCY` | затримка кнопки 17-18 мкс, як у звичайній lab5 | `lab5_ctrl_busy30.log` |
-| `lab5_isr_nomargin` | `STARVE 3000` і одразу 100 `PING` | `FATAL Q_onError` і перезапуск | `lab5_isr_nomargin2.log` |
-| `lab5` | те саме | без перезапуску, загубилось 72 рядки виводу (`LOST lines=72`) | `lab5_flood_margin.log` |
-| `lab5_pool1` | просто увімкнути | `FATAL Q_onError` на кожному старті | `lab5_pool1.log` |
-| `lab5_tick200` | 3 рази B1, аналізатор на PC11 | тік кожні 4,94 мс | `lab5_tick200.log`, `.sal` |
-| `lab5_stackovf` | просто увімкнути | `FATAL stack overflow in Sensor` | `lab5_stackovf.log` |
+| Прошивка | Що змінено | Що робили | Результат | Лог |
+|---|---|---|---|---|
+| `lab5_mutex` | Sensor і Camera беруть шину через м'ютекс, а не через Bus | 5 разів `INVERT` | очікування шини до 1,1 с (у звичайній lab5 - 0,54 мс) | `lab5_mutex.log` |
+| `lab5_logger_block` | Logger чекає flash через `vTaskDelay(1)` в обробнику | рука перед камерою кілька разів, `QSTAT` | запис у журнал 0,6-1,1 мс, втрат немає | `lab5_logger_block.log` |
+| `lab5_bus_delay5` | Bus чекає 5 мс в обробнику | 1 хв, `BUSWAIT` | очікування шини 4,7-5,5 мс | `lab5_bus_delay5.log` |
+| `lab5_onestep` | кадр читається одним кроком, таймаут кадру 1 с | B1, чекати 10 с | `ERR frame timeout`, потім `late_capture_done ignored` | `lab5_onestep.log` |
+| `lab5_ctrl_busy30` | Controller 30 мс працює в обробнику | 5 разів B1, `LATENCY` | затримка кнопки 17-18 мкс, як у звичайній lab5 | `lab5_ctrl_busy30.log` |
+| `lab5_isr_nomargin` | команди з UART кладуться в чергу без запасу | `STARVE 3000` і одразу 100 `PING` | `FATAL Q_onError` і перезапуск | `lab5_isr_nomargin2.log` |
+| `lab5` | нічого, звичайна прошивка | для порівняння те саме: `STARVE 3000` і одразу 100 `PING` | без перезапуску, загубилось 72 рядки виводу (`LOST lines=72`) | `lab5_flood_margin.log` |
+| `lab5_pool1` | пул подій на 1 блок | просто увімкнути | `FATAL Q_onError` на кожному старті | `lab5_pool1.log` |
+| `lab5_tick200` | тік 200 Гц замість 1000 | 3 рази B1, аналізатор на PC11 | тік кожні 4,94 мс | `lab5_tick200.log`, `.sal` |
+| `lab5_stackovf` | стек Sensor 48 слів замість 320 | просто увімкнути | `FATAL stack overflow in Sensor` | `lab5_stackovf.log` |
 
 Як зібрати тестові збірки:
 
